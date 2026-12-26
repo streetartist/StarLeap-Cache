@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="$(var.ProductId)" UpgradeCode="B55D490E-65B3-4B06-8382-C23796B0EBB4"
+           Name="星跃缓存" Manufacturer="StarLeap" Language="2052" Codepage="936" Version="$(var.ProductVersion)">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine" Platform="x64" SummaryCodepage="936"/>
+    <MajorUpgrade Schedule="afterInstallInitialize" DowngradeErrorMessage="此电脑已安装较新的星跃缓存。"/>
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high"/>
+    <Icon Id="StarLeapIcon" SourceFile="$(var.Icon)"/>
+    <Property Id="ARPPRODUCTICON" Value="StarLeapIcon"/>
+    <Property Id="MSIRESTARTMANAGERCONTROL" Value="Disable"/>
+    <Property Id="SL_ARCH"><RegistrySearch Id="Architecture" Root="HKLM" Win64="yes" Type="raw"
+      Key="SYSTEM\CurrentControlSet\Control\Session Manager\Environment" Name="PROCESSOR_ARCHITECTURE"/></Property>
+    <Property Id="SL_BUILD"><RegistrySearch Id="BuildNumber" Root="HKLM" Win64="yes" Type="raw"
+      Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion" Name="CurrentBuildNumber"/></Property>
+    <Condition Message="星跃缓存需要 Windows 11 x64。"><![CDATA[Installed OR (VersionNT64 AND SL_ARCH = "AMD64" AND SL_BUILD >= 22000)]]></Condition>
+    <Binary Id="Guard" SourceFile="$(var.Guard)"/>
+    <CustomAction Id="CheckIdle" BinaryKey="Guard" DllEntry="CheckIdle" Execute="immediate" Return="check"/>
+    <UI><Error Id="25001">请先在星跃缓存中停止任务并退出程序，再继续安装或卸载。</Error></UI>
+    <InstallExecuteSequence><Custom Action="CheckIdle" Before="InstallValidate">1</Custom></InstallExecuteSequence>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder"><Directory Id="INSTALLDIR" Name="StarLeap Cache"><Directory Id="SetupSourceDir" Name="Installer"/></Directory></Directory>
+      <Directory Id="ProgramMenuFolder"/>
+    </Directory>
+    <DirectoryRef Id="SetupSourceDir">
+      <Component Id="SetupSource" Guid="AA2FCDF8-DB81-4D23-A352-E83CB97168A1" Win64="yes">
+        <RegistryValue Root="HKLM" Key="Software\StarLeap\Setup" Name="Version" Value="$(var.ProductVersion)" Type="string" KeyPath="yes"/>
+        <RemoveFile Id="CachedSource" Name="$(var.SourceName)" On="uninstall"/>
+        <RemoveFolder Id="EmptySourceFolder" On="uninstall"/>
+      </Component>
+    </DirectoryRef>
+    <Feature Id="Main" Title="星跃缓存" Level="1"><ComponentGroupRef Id="ProgramFiles"/><ComponentRef Id="SetupSource"/></Feature>
+  </Product>
+</Wix>

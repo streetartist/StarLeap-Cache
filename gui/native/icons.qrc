@@ -1,0 +1,15 @@
+<RCC><qresource prefix="/">
+  <file>icons/new.png</file>
+  <file>icons/open.png</file>
+  <file>icons/remove.png</file>
+  <file>icons/start.png</file>
+  <file>icons/stop.png</file>
+  <file>icons/config.png</file>
+  <file>icons/apps.png</file>
+  <file>icons/log.png</file>
+  <file>icons/info.png</file>
+  <file>icons/refresh.png</file>
+  <file>icons/admin.png</file>
+  <file>icons/task.png</file>
+  <file>icons/disk.png</file>
+</qresource></RCC>

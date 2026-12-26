@@ -1,0 +1,37 @@
+/build/
+/vendor/
+*.img
+__pycache__/
+
+# Local engineering notes, legacy prototype and machine-specific VM harnesses
+/README.txt
+/VALIDATION.txt
+/build-log.txt
+/tools/test-*-vm.ps1
+/tests/winspd-lab/*.ps1
+/gui/*.py
+/tools/build-gui.ps1
+/tests/qt-console.py
+
+# Generated packages, debugging information and local test credentials
+*.exe
+*.msi
+*.dll
+*.sys
+*.pdb
+*.obj
+*.cat
+*.cab
+*.zip
+*.key
+*.pem
+*.cer
+*.pfx
+*.p12
+*.vhd*
+*.vmdk
+*.log
+*.dmp
+.env
+.env.*
+/.vs/

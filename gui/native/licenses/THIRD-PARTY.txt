@@ -1,0 +1,6 @@
+星跃缓存使用 Qt 6.9.2 的 Qt Core、Qt GUI、Qt Widgets、Qt Concurrent 及 Windows 平台和风格插件。Qt 为动态链接运行库，位于可执行文件旁及对应的 plugins 子目录（platforms、styles）。
+Qt 源代码和源版本对应的第三方声明见 https://download.qt.io/archive/qt/6.9/6.9.2/single/ 和 https://github.com/qt/qtbase/tree/v6.9.2 。随包附上 GPLv3、LGPLv3 及 Qt SDK 的 SPDX 清单。
+Open CAS Framework 源自 https://github.com/Open-CAS/ocf ，固定版本 v26.09。其版权和 BSD 三条款许可见 OCF-BSD-3-Clause.txt。
+Windows 版本同时使用 Microsoft Visual C++ x64 runtime。安装程序按需从 WinSpd 官方发布页获取原签名 MSI。便携版使用已安装的 WinSpd。
+WinSpd - Windows Storage Proxy Driver, Copyright (C) Bill Zissimopoulos
+https://github.com/winfsp/winspd

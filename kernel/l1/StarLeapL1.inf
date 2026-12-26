@@ -1,0 +1,46 @@
+[Version]
+Signature = "$WINDOWS NT$"
+Class = Extension
+ClassGuid = {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+ExtensionId = {12877736-bd7c-4d48-abf7-fbb5659ce77d}
+Provider = %Provider%
+DriverVer = 10/01/2025,0.1.0.0
+CatalogFile = StarLeapL1.cat
+PnpLockdown = 1
+
+[Manufacturer]
+%Provider% = Models,NTamd64.10.0...22000
+
+[Models.NTamd64.10.0...22000]
+%DeviceDesc% = StarLeap,SCSI\DiskWinSpd__StarLeap_Cache__
+
+[StarLeap.NT]
+CopyFiles = DriverFiles
+[StarLeap.NT.Filters]
+AddFilter = StarLeapL1,,UpperFilter
+[UpperFilter]
+FilterPosition = Upper
+[StarLeap.NT.Services]
+AddService = StarLeapL1,,DriverService
+[DriverService]
+DisplayName = %DeviceDesc%
+ServiceType = 1
+StartType = 3
+ErrorControl = 1
+ServiceBinary = %13%\StarLeapL1.sys
+[StarLeap.NT.Wdf]
+KmdfService = StarLeapL1,WdfSettings
+[WdfSettings]
+KmdfLibraryVersion = 1.33
+[DestinationDirs]
+DriverFiles = 13
+[DriverFiles]
+StarLeapL1.sys
+[SourceDisksNames]
+1 = %Media%,,,
+[SourceDisksFiles]
+StarLeapL1.sys = 1
+[Strings]
+Provider = "StarLeap"
+DeviceDesc = "StarLeap Virtual Disk Read Cache"
+Media = "StarLeap Virtual Disk Read Cache"
